@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WasteWise - Kelola Sampah</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f5;
+    color: #263b30;
+    line-height: 1.6;
+}
+
+header {
+    background: #176b45;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #b9f5ce;
+}
+
+.hero {
+    padding: 65px 8%;
+    background: linear-gradient(120deg, #d8f3df, #f4f8f5);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: #176b45;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #52665a;
+}
+
+.container {
+    padding: 40px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    color: #176b45;
+    margin-bottom: 8px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.card h3 {
+    color: #176b45;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #65736a;
+    font-size: 14px;
+}
+
+button {
+    background: #218653;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #145d39;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #cbd9ce;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.result {
+    background: #e5f6e9;
+    border-left: 4px solid #218653;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 7px;
+    display: none;
+}
+
+.feature {
+    display: none;
+}
+
+.feature.active {
+    display: block;
+}
+
+.info {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f0f7f1;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #176b45;
+    color: white;
+    margin-top: 30px;
+}
+
+.small {
+    color: #68796e;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .container {
+        padding: 30px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">♻ WasteWise</div>
+
+    <nav>
+        <a onclick="showPage('home')">Beranda</a>
+        <a onclick="showPage('guide')">WasteGuide</a>
+        <a onclick="showPage('calculator')">Calculator</a>
+        <a onclick="showPage('education')">Edukasi</a>
+    </nav>
+</header>
+
+
+<!-- BERANDA -->
+<section id="home" class="feature active">
+
+    <div class="hero">
+        <h1>Mulai Peduli dari Sampahmu!</h1>
+
+        <p>
+        WasteWise membantu masyarakat mengenali cara
+        penanganan sampah dan menghitung potensi
+        pengurangan sampah dalam kehidupan sehari-hari.
+        </p>
+
+        <button onclick="showPage('guide')">
+            Mulai Sekarang
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>Fitur WasteWise</h2>
+            <p>Dua solusi sederhana untuk lingkungan yang lebih baik.</p>
+        </div>
+
+        <div class="menu">
+
+            <div class="card">
+                <h3>♻ WasteGuide</h3>
+                <p>
+                Temukan kategori sampah dan cara
+                penanganan yang tepat.
+                </p>
+                <button onclick="showPage('guide')">
+                    Buka Panduan
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>🧮 Waste Calculator</h3>
+                <p>
+                Hitung potensi pengurangan sampah
+                dari perubahan kebiasaan.
+                </p>
+                <button onclick="showPage('calculator')">
+                    Hitung Sampah
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>🌱 Edukasi Sampah</h3>
+                <p>
+                Pelajari cara mengurangi dan
+                mengelola sampah.
+                </p>
+                <button onclick="showPage('education')">
+                    Pelajari
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- WASTEGUIDE -->
+<section id="guide" class="feature">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>WasteGuide</h2>
+            <p>Kenali sampah dan temukan cara penanganannya.</p>
+        </div>
+
+        <div class="card">
+
+            <label>Masukkan nama sampah</label>
+
+            <input
+                type="text"
+                id="namaSampah"
+                placeholder="Contoh: botol plastik"
+            >
+
+            <button onclick="cariSampah()">
+                Cari Panduan
+            </button>
+
+            <div id="hasilGuide" class="result"></div>
+
+        </div>
+
+        <p class="small">
+        Informasi disediakan berdasarkan daftar jenis sampah
+        yang telah dimasukkan ke dalam program.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- WASTE CALCULATOR -->
+<section id="calculator" class="feature">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Waste Calculator</h2>
+            <p>Hitung potensi pengurangan sampah sekali pakai.</p>
+        </div>
+
+        <div class="card">
+
+            <label>Pilih jenis barang</label>
+
+            <select id="barang">
+                <option value="5">Kantong plastik</option>
+                <option value="20">Botol plastik</option>
+                <option value="4">Gelas plastik</option>
+                <option value="1">Sedotan plastik</option>
+            </select>
+
+            <label>Jumlah penggunaan per minggu</label>
+
+            <input
+                type="number"
+                id="jumlah"
+                placeholder="Contoh: 5"
+                min="0"
+            >
+
+            <label>Periode pengurangan (minggu)</label>
+
+            <input
+                type="number"
+                id="minggu"
+                placeholder="Contoh: 4"
+                min="1"
+            >
+
+            <label>Persentase penggantian (%)</label>
+
+            <input
+                type="number"
+                id="persen"
+                placeholder="Contoh: 80"
+                min="0"
+                max="100"
+            >
+
+            <button onclick="hitungSampah()">
+                Hitung Sekarang
+            </button>
+
+            <div id="hasilHitung" class="result"></div>
+
+            <p class="small">
+            Berat barang merupakan asumsi ilustratif.
+            Hasil adalah estimasi, bukan pengukuran sampah nyata.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDUKASI -->
+<section id="education" class="feature">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Edukasi Pengelolaan Sampah</h2>
+            <p>Mulai dari kebiasaan kecil untuk lingkungan lebih baik.</p>
+        </div>
+
+        <div class="menu">
+
+            <div class="card">
+                <h3>Reduce</h3>
+                <p>
+                Mengurangi penggunaan barang sekali pakai
+                untuk mencegah timbulnya sampah.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Reuse</h3>
+                <p>
+                Menggunakan kembali barang yang masih
+                layak digunakan.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Recycle</h3>
+                <p>
+                Mengolah sampah yang sesuai agar
+                dapat menjadi bahan atau produk baru.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Pengomposan</h3>
+                <p>
+                Memanfaatkan sampah organik yang sesuai
+                untuk diolah menjadi kompos.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>♻ WasteWise - Kelola Sampah, Jaga Lingkungan</p>
+    <p class="small" style="color:white">
+        Inovasi Pengelolaan Sampah Berbasis Teknologi
+    </p>
+</footer>
+
+
+<script>
+
+// =====================================
+// 1. NAVIGASI HALAMAN
+// =====================================
+
+function showPage(page) {
+
+    let sections = document.querySelectorAll(".feature");
+
+    sections.forEach(function(section) {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+
+// =====================================
+// 2. DATA PANDUAN SAMPAH
+// =====================================
+
+let dataSampah = {
+
+    "kulit pisang": {
+        kategori: "Organik",
+        cara: "Dapat diolah menjadi kompos."
+    },
+
+    "sisa makanan": {
+        kategori: "Organik",
+        cara: "Pisahkan dari sampah lain dan olah menjadi kompos jika sesuai."
+    },
+
+    "daun kering": {
+        kategori: "Organik",
+        cara: "Dapat dimanfaatkan sebagai bahan kompos."
+    },
+
+    "botol plastik": {
+        kategori: "Anorganik",
+        cara: "Kosongkan, bersihkan, dan setorkan ke bank sampah."
+    },
+
+    "kardus": {
+        kategori: "Anorganik",
+        cara: "Jaga tetap kering dan setorkan untuk didaur ulang."
+    },
+
+    "kaleng": {
+        kategori: "Anorganik",
+        cara: "Pisahkan dan setorkan ke tempat daur ulang."
+    },
+
+    "baterai": {
+        kategori: "B3",
+        cara: "Pisahkan dan serahkan ke fasilitas pengumpulan limbah B3."
+    },
+
+    "lampu neon": {
+        kategori: "B3",
+        cara: "Simpan dengan aman dan serahkan kepada pengelola limbah B3."
+    }
+
+};
+
+
+// =====================================
+// 3. FUNGSI WASTEGUIDE
+// =====================================
+
+function cariSampah() {
+
+    let nama = document
+        .getElementById("namaSampah")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let hasil = document.getElementById("hasilGuide");
+
+    if (nama === "") {
+
+        alert("Silakan masukkan nama sampah!");
+
+        return;
+    }
+
+    hasil.style.display = "block";
+
+    if (dataSampah[nama]) {
+
+        let data = dataSampah[nama];
+
+        hasil.innerHTML = `
+            <h3>Hasil Identifikasi</h3>
+            <p><b>Nama:</b> ${nama}</p>
+            <p><b>Kategori:</b> ${data.kategori}</p>
+            <p><b>Penanganan:</b> ${data.cara}</p>
+        `;
+
+    } else {
+
+        hasil.innerHTML = `
+            <h3>Data belum tersedia</h3>
+            <p>
+            Jenis sampah belum terdaftar.
+            Silakan konsultasikan dengan pengelola sampah.
+            </p>
+        `;
+
+    }
+
+}
+
+
+// =====================================
+// 4. FUNGSI WASTE CALCULATOR
+// =====================================
+
+function hitungSampah() {
+
+    let berat = Number(
+        document.getElementById("barang").value
+    );
+
+    let jumlah = Number(
+        document.getElementById("jumlah").value
+    );
+
+    let minggu = Number(
+        document.getElementById("minggu").value
+    );
+
+    let persen = Number(
+        document.getElementById("persen").value
+    );
+
+    let hasil = document.getElementById("hasilHitung");
+
+    if (
+        document.getElementById("jumlah").value === "" ||
+        document.getElementById("minggu").value === "" ||
+        document.getElementById("persen").value === ""
+    ) {
+
+        alert("Semua kolom harus diisi!");
+
+        return;
+    }
+
+    if (
+        !Number.isFinite(jumlah) ||
+        !Number.isFinite(minggu) ||
+        !Number.isFinite(persen) ||
+        jumlah < 0 ||
+        minggu <= 0 ||
+        persen < 0 ||
+        persen > 100
+    ) {
+
+        alert("Periksa kembali angka yang dimasukkan!");
+
+        return;
+    }
+
+
+    // Menghitung total penggunaan awal
+
+    let total = jumlah * minggu;
+
+
+    // Menghitung jumlah barang yang dikurangi
+
+    let dikurangi = total * persen / 100;
+
+
+    // Menghitung sisa penggunaan
+
+    let sisa = total - dikurangi;
+
+
+    // Menghitung berat sampah dalam kg
+
+    let beratDikurangi = (dikurangi * berat) / 1000;
+
+
+    // Menampilkan hasil
+
+    hasil.style.display = "block";
+
+    hasil.innerHTML = `
+        <h3>Hasil Perhitungan</h3>
+
+        <p>Total penggunaan awal:
+        <b>${total} buah</b></p>
+
+        <p>Barang berpotensi dikurangi:
+        <b>${dikurangi.toFixed(2)} buah</b></p>
+
+        <p>Sisa penggunaan:
+        <b>${sisa.toFixed(2)} buah</b></p>
+
+        <p>Perkiraan berat sampah yang dikurangi:
+        <b>${beratDikurangi.toFixed(3)} kg</b></p>
+
+        <br>
+
+        <p>
+        Dengan perubahan kebiasaan,
+        terdapat potensi pengurangan
+        sampah sebesar
+        <b>${beratDikurangi.toFixed(3)} kg</b>.
+        </p>
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
